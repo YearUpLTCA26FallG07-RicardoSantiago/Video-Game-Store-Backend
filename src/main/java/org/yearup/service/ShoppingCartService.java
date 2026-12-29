@@ -73,7 +73,10 @@ public class ShoppingCartService
 
         CartItem existingItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
+        if(existingItem != null) {
+            existingItem.setQuantity(quantity);
 
+            shoppingCartRepository.save(existingItem);
+        }
     }
-
 }
