@@ -21,18 +21,31 @@ public class ProductServiceTest {
     @Autowired
     private ProductService productService;
     @Test
-    public void search_shouldReturn_productsBySubCategory(){
+    public void search_shouldChange_productStock(){
 
         //arrange
-        int expected = 2;
+        int productId = 1;
+        int expected = 75;
 
+        Product existing = productService.getById(productId);
+        Product updated = new Product();
 
+        updated.setStock(expected);
 
         // act
-        List<Product> actual = productService.search(null,null,null, "Blue");
+
+        updated.setName(existing.getName());
+        updated.setCategoryId(existing.getCategoryId());
+        updated.setFeatured(existing.isFeatured());
+        updated.setPrice(existing.getPrice());
+        updated.setSubCategory(existing.getSubCategory());
+        updated.setDescription(existing.getDescription());
+        updated.setImageUrl(existing.getImageUrl());
+
+        Product actual = productService.update(productId, updated);
 
 
         //assert
-        assertEquals(expected, actual.size());
+        assertEquals(expected, actual.getStock());
     }
 }
