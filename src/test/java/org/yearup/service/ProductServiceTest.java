@@ -21,15 +21,15 @@ public class ProductServiceTest {
     @Autowired
     private ProductService productService;
     @Test
-    public void search_shouldReturn_productsaboveMinimumPrice(){
+    public void search_shouldReturn_productsBelowMaximumPrice(){
 
         //arrange
-        int expected = 6;
-        BigDecimal minPrice = new BigDecimal("79.99");
+        int expected = 8;
+        BigDecimal maxPrice = new BigDecimal("79.99");
 
 
         // act
-        List<Product> actual = productService.search(null,minPrice,null, null);
+        List<Product> actual = productService.search(null,null,maxPrice, null);
 
 
         //assert
