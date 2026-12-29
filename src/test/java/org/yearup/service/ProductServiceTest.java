@@ -5,6 +5,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.jdbc.Sql;
+import org.yearup.models.Product;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DataJpaTest
 @Import(ProductService.class)
@@ -15,15 +20,18 @@ public class ProductServiceTest {
     @Autowired
     private ProductService productService;
     @Test
-    public void search_shouldReturn_allProducts(){
+    public void search_shouldReturn_productsByCategory(){
 
         //arrange
+        int expected = 6;
 
 
         // act
+        List<Product> actual = productService.search(2,null,null,null);
 
 
         //assert
+        assertEquals(expected, actual.size());
 
 
     }
